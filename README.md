@@ -1,28 +1,45 @@
 # Dhruv Joshi
 
-**Full-stack and AI product engineer**
+**Full-stack and AI product engineer · Former founding engineer at Connie AI**
 
-I build software for teams that need to turn messy data into reliable workflows. As a founding engineer at Connie AI, I helped build a unified inbox and AI workflows across email and messaging. My work covered OAuth integrations, APIs, queues, and agent evaluation.
+I build workflow software for teams that need to turn messy data into decisions they can trust. At Connie AI, I helped build a unified inbox and AI workflows across email and messaging, working on OAuth integrations, APIs, queues, and agent evaluation.
 
-[LinkedIn](https://www.linkedin.com/in/dhruv-joshi15) · [Explore my repositories](https://github.com/dhruv-joshi15?tab=repositories)
+## [Explore my portfolio ↗](https://dhruvjoshi-portfolio.vercel.app)
 
-## Featured work
+Project case studies cover the problem, the architecture, and the decisions behind what shipped. [Résumé](https://dhruvjoshi-portfolio.vercel.app/resume) · [LinkedIn](https://www.linkedin.com/in/dhruv-joshi15)
 
-### CRM Reconciliation Engine
+## Featured projects
 
-A review dashboard that matches locations from public websites with CRM records. Reviewers can see the evidence behind each match and approve proposed changes before anything is written back.
+### Ops Brain · From meeting notes to a delivery plan
+
+Extracts proposed tasks from meeting notes written in English, Hindi, and Gujarati. A reviewer checks owners, dates, and source evidence before committing tasks. The dependency simulator then shows which deadlines move when a task slips, and whether the launch goal is still on track.
+
+```mermaid
+flowchart LR
+    Notes["Meeting notes"] --> Review["Review proposals"]
+    Review --> Tasks["Commit tasks"]
+    Tasks --> Simulate["Simulate a delay"]
+    Simulate --> Deadlines["Downstream deadlines"]
+    Simulate --> Goal["Launch goal health"]
+```
+
+[Source and setup](https://github.com/dhruv-joshi15/ops-brain) · [Recorded walkthrough](https://github.com/dhruv-joshi15/ops-brain/blob/main/docs/ops-brain-walkthrough.mp4) · [Architecture](https://github.com/dhruv-joshi15/ops-brain/blob/main/ARCHITECTURE.md)
+
+### Wind Desk · Forecasts at the moment of decision
+
+A dashboard for Great Britain wind generation that reconstructs which forecast was available at a purchasing cutoff and compares it with actual generation. The included snapshot aligned **744 hourly targets** with actuals.
+
+[![Wind Desk dashboard with forecast accuracy charts and historical generation](https://raw.githubusercontent.com/dhruv-joshi15/werool/main/docs/screenshots/dashboard-desktop.png)](https://werool.vercel.app)
+
+[Live dashboard](https://werool.vercel.app) · [Source and Docker setup](https://github.com/dhruv-joshi15/werool)
+
+### CRM Reconciliation Engine · From evidence to approved changes
+
+Matches locations found on public websites with CRM records. The review queue shows the evidence behind each match, and CRM writeback requires explicit approval for each change.
 
 [![CRM Reconciliation Engine dashboard showing the review queue and proposed corrections](https://raw.githubusercontent.com/dhruv-joshi15/crm-reconciliation-engine/main/assets/dashboard-overview.png)](https://github.com/dhruv-joshi15/crm-reconciliation-engine)
 
-[Source and architecture](https://github.com/dhruv-joshi15/crm-reconciliation-engine)
-
-### Wind Desk
-
-A forecast explorer for Great Britain wind generation. It reconstructs which forecast was available at a purchasing cutoff, then compares it with what the grid actually generated. The included snapshot aligned all 744 hourly forecast targets with actuals.
-
-[![Wind Desk dashboard with wind forecast accuracy charts and historical generation](https://raw.githubusercontent.com/dhruv-joshi15/werool/main/docs/screenshots/dashboard-desktop.png)](https://werool.vercel.app)
-
-[Live dashboard](https://werool.vercel.app) · [Source and Docker setup](https://github.com/dhruv-joshi15/werool)
+[Source and implementation](https://github.com/dhruv-joshi15/crm-reconciliation-engine) · [Workflow diagram](https://github.com/dhruv-joshi15/crm-reconciliation-engine/blob/main/assets/reconciliation-workflow.png)
 
 ## More projects
 
