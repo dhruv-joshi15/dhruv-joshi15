@@ -16,6 +16,10 @@ Project case studies cover the problem, the architecture, and the decisions behi
 
 Extracts proposed tasks from meeting notes written in English, Hindi, and Gujarati. A reviewer checks owners, dates, and source evidence before committing tasks. The dependency simulator then shows which deadlines move when a task slips, and whether the launch goal is still on track.
 
+[![Ops Brain live dashboard showing goal health, deadlines, and operational priorities](https://raw.githubusercontent.com/dhruv-joshi15/dhruv-joshi15/main/ops-brain-dashboard.jpg)](https://ops-brain-ivory.vercel.app)
+
+[Open the live demo](https://ops-brain-ivory.vercel.app)
+
 ```mermaid
 flowchart LR
     Notes["Meeting notes"] --> Review["Review proposals"]
@@ -27,6 +31,25 @@ flowchart LR
 
 [Source and setup](https://github.com/dhruv-joshi15/ops-brain) · [Recorded walkthrough](https://github.com/dhruv-joshi15/ops-brain/blob/main/docs/ops-brain-walkthrough.mp4) · [Architecture](https://github.com/dhruv-joshi15/ops-brain/blob/main/ARCHITECTURE.md)
 
+<details>
+<summary><strong>Ops Brain architecture · Review, persistence, and simulation</strong></summary>
+
+```mermaid
+flowchart TD
+    Notes["Meeting notes"] --> Api["Next.js route"]
+    Api --> Extract["Structured extraction"]
+    Extract --> Review["Human review"]
+    Review --> Tx["Prisma transaction"]
+    Tx --> DB[("SQLite")]
+    DB --> Graph["Dependency engine"]
+    Graph --> Risk["Goal risk"]
+    Graph --> Drafts["Slack draft previews"]
+```
+
+The review commits tasks and audit events in one transaction. Simulation computes a separate forecast from saved data.
+
+</details>
+
 ### Wind Desk · Forecasts at the moment of decision
 
 A dashboard for Great Britain wind generation that reconstructs which forecast was available at a purchasing cutoff and compares it with actual generation. The included snapshot aligned **744 hourly targets** with actuals.
@@ -35,6 +58,24 @@ A dashboard for Great Britain wind generation that reconstructs which forecast w
 
 [Live dashboard](https://werool.vercel.app) · [Source and Docker setup](https://github.com/dhruv-joshi15/werool)
 
+<details>
+<summary><strong>Wind Desk architecture · What was knowable at the cutoff?</strong></summary>
+
+```mermaid
+flowchart TD
+    Forecasts["Elexon forecast vintages"] --> Snapshot[("Versioned snapshot")]
+    Actuals["Elexon generation actuals"] --> Snapshot
+    Snapshot --> Api["FastAPI"]
+    Api --> Decision["Latest eligible forecast"]
+    Api --> Evaluation["Forecast vs. actual"]
+    Decision --> UI["React dashboard"]
+    Evaluation --> UI
+```
+
+The decision explorer filters by publication time. Historical evaluation joins forecasts with actual generation to calculate error and bias.
+
+</details>
+
 ### CRM Reconciliation Engine · From evidence to approved changes
 
 Matches locations found on public websites with CRM records. The review queue shows the evidence behind each match, and CRM writeback requires explicit approval for each change.
@@ -42,6 +83,23 @@ Matches locations found on public websites with CRM records. The review queue sh
 [![CRM Reconciliation Engine dashboard showing the review queue and proposed corrections](https://raw.githubusercontent.com/dhruv-joshi15/crm-reconciliation-engine/main/assets/dashboard-overview.png)](https://github.com/dhruv-joshi15/crm-reconciliation-engine)
 
 [Source and implementation](https://github.com/dhruv-joshi15/crm-reconciliation-engine) · [Workflow diagram](https://github.com/dhruv-joshi15/crm-reconciliation-engine/blob/main/assets/reconciliation-workflow.png)
+
+<details>
+<summary><strong>CRM Reconcile architecture · Where the write boundary sits</strong></summary>
+
+```mermaid
+flowchart TD
+    Website["Website locations"] --> Match["Normalize and match"]
+    CRM["CRM snapshot"] --> Match
+    Match --> Queue["Proposals with evidence"]
+    Queue --> Decision{"Reviewer decision"}
+    Decision -->|Approve| Write["Guarded CRM writeback"]
+    Decision -->|Reject| Log["Record decision"]
+```
+
+Discovery and matching run read-only. The reviewer approves each individual write from the evidence-backed queue.
+
+</details>
 
 ## More projects
 
