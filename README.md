@@ -108,10 +108,17 @@ Discovery and matching run read-only. The reviewer approves each individual writ
 | **Clinote** | A React clinical editor with version history, offline recovery, and deterministic simulations for concurrent edits. | [Source](https://github.com/dhruv-joshi15/clinote) |
 | **Mehlivo** | A wedding and events app with shared invitations, household RSVPs, guest counts, and spreadsheet exports. | [Live site](https://mehlivo.vercel.app) · [Sample invitation](https://mehlivo.vercel.app/demo) · [Source](https://github.com/dhruv-joshi15/mehlivo) |
 | **WorkflowForge** | A Temporal agent runtime with deterministic orchestration and independently retryable activities. | [Source](https://github.com/dhruv-joshi15/workflowforge-temporal-agent) |
-| **Sengar Sisters** | A Next.js creative studio website with interactive case studies and scroll-driven motion. | [Source](https://github.com/dhruv-joshi15/Sengar-Sisters-Creative-Agency-Website) |
 
 ## How I build
 
 **Product UI:** React, Next.js, TypeScript, Playwright  
 **Backend and data:** Python, FastAPI, Node.js, PostgreSQL, Redis, Docker  
 **AI and automation:** Agent tooling and evaluation, RAG, OAuth and webhook integrations, Temporal
+
+## Sengar Sisters · Creative studio website
+
+A Next.js site for an independent creative studio. Eight scroll-linked chapters bring the studio’s work to life through interactive case studies, scroll-driven motion, and dark and light themes.
+
+[![Sengar Sisters homepage with lavender typography and illustrated studio artwork](https://raw.githubusercontent.com/dhruv-joshi15/dhruv-joshi15/main/sengar-sisters-homepage.jpg)](https://sengar-sisters.vercel.app/)
+
+[Explore the live website](https://sengar-sisters.vercel.app/) · [Source code](https://github.com/dhruv-joshi15/Sengar-Sisters-Creative-Agency-Website)
