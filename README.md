@@ -6,6 +6,8 @@ I build workflow software for teams that need to turn messy data into decisions 
 
 ## [Explore my portfolio ↗](https://dhruvjoshi-portfolio.vercel.app)
 
+[![Dhruv Joshi’s Dhruvverse portfolio homepage](https://raw.githubusercontent.com/dhruv-joshi15/dhruv-joshi15/main/portfolio-homepage.jpg)](https://dhruvjoshi-portfolio.vercel.app)
+
 Project case studies cover the problem, the architecture, and the decisions behind what shipped. [Résumé](https://dhruvjoshi-portfolio.vercel.app/resume) · [LinkedIn](https://www.linkedin.com/in/dhruv-joshi15)
 
 ## Featured projects
