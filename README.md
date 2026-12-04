@@ -12,6 +12,46 @@ Project case studies cover the problem, the architecture, and the decisions behi
 
 ## Featured projects
 
+### EventSpine · Durable AI event orchestration
+
+An offline-first operator workspace for customer support, sales and talent operations. Built with **FastAPI, SQLite and JavaScript**, it combines transactional webhook deduplication, cross-channel identity resolution, checkpoint recovery and backend-enforced human takeover.
+
+[![EventSpine operator inbox with live telemetry and canonical contact inspector](https://raw.githubusercontent.com/dhruv-joshi15/EventSpine/main/docs/screenshots/operator-inbox.png)](https://github.com/dhruv-joshi15/EventSpine)
+
+[![Tests](https://github.com/dhruv-joshi15/EventSpine/actions/workflows/test.yml/badge.svg)](https://github.com/dhruv-joshi15/EventSpine/actions/workflows/test.yml) **34 automated test cases passed locally** · Offline mock provider · No external infrastructure required
+
+| Execution Canvas | Identity Constellation |
+| :---: | :---: |
+| ![Persisted workflow checkpoints](https://raw.githubusercontent.com/dhruv-joshi15/EventSpine/main/docs/screenshots/workflow-checkpoint.png) | ![Canonical contact and linked aliases](https://raw.githubusercontent.com/dhruv-joshi15/EventSpine/main/docs/screenshots/identity-constellation.png) |
+| **Intelligence** | **Demo Lab** |
+| ![Database-backed operational analytics](https://raw.githubusercontent.com/dhruv-joshi15/EventSpine/main/docs/screenshots/insights.png) | ![Interactive recovery and routing scenarios](https://raw.githubusercontent.com/dhruv-joshi15/EventSpine/main/docs/screenshots/demo-lab.png) |
+
+#### Architecture · From inbound events to durable decisions
+
+```mermaid
+flowchart TD
+    CC["Contact Center"] --> API["FastAPI webhook"]
+    Sales["Sales and C2A"] --> API
+    Talent["Talent operations"] --> API
+    API --> Dedup{"Unique event and delivery key?"}
+    Dedup -->|No| Zero["HTTP 200 · zero cost"]
+    Dedup -->|Yes| Identity["Canonical identity and audit"]
+    Identity --> Gate{"Security and human-lock gate"}
+    Gate -->|Blocked or L0| Review["Deterministic routing / operator review"]
+    Gate -->|Eligible| Runner["Checkpoint runner · max 3 attempts"]
+    Runner --> Mock["Offline mock provider"]
+    Mock --> Commit["Atomic draft and cost commit"]
+    Identity --> DB[("SQLite WAL")]
+    Runner <--> DB
+    Review --> DB
+    Commit --> DB
+    DB --> UI["Operator Inbox and Intelligence"]
+```
+
+**Engineering highlights:** persisted workflow checkpoints survive application restarts; conflicting identifiers are isolated for review; takeover blocks queued and future AI work until release permits eligible new events. Simulated charges are tracked in an integer microdollar ledger.
+
+[Source code and architecture](https://github.com/dhruv-joshi15/EventSpine) · [Event Explorer](https://raw.githubusercontent.com/dhruv-joshi15/EventSpine/main/docs/screenshots/event-explorer.png) · [Mobile workspace](https://raw.githubusercontent.com/dhruv-joshi15/EventSpine/main/docs/screenshots/mobile.png)
+
 ### Ops Brain · From meeting notes to a delivery plan
 
 Extracts proposed tasks from meeting notes written in English, Hindi, and Gujarati. A reviewer checks owners, dates, and source evidence before committing tasks. The dependency simulator then shows which deadlines move when a task slips, and whether the launch goal is still on track.
